@@ -3,6 +3,10 @@
   <head>
     <title>Abhi Tyagi | Software Engineer</title>
     <link href="./dist/output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
@@ -14,8 +18,56 @@
         font-family: "Space Grotesk", sans-serif;
       }
 
+      @keyframes gradientDrift {
+        0%,
+        100% {
+          background-position: 0% 0%;
+        }
+        50% {
+          background-position: 100% 100%;
+        }
+      }
+
       .hero-bg {
-        background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        background: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #1e2937 40%,
+          #164e63 60%,
+          #0f172a 100%
+        );
+        background-size: 200% 200%;
+        animation: gradientDrift 10s ease-in-out infinite;
+      }
+
+      .bg-dynamic-navy {
+        background: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #142238 45%,
+          #0f172a 100%
+        );
+        background-size: 200% 200%;
+        animation: gradientDrift 10s ease-in-out infinite;
+      }
+
+      .bg-dynamic-slate {
+        background: linear-gradient(
+          135deg,
+          #1e2937 0%,
+          #263650 45%,
+          #1e2937 100%
+        );
+        background-size: 200% 200%;
+        animation: gradientDrift 10s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-bg,
+        .bg-dynamic-navy,
+        .bg-dynamic-slate {
+          animation: none;
+        }
       }
 
       .nav-link {
@@ -195,21 +247,21 @@
             <a
               href="https://www.linkedin.com/in/abhi-tyagi-522324214/"
               target="_blank"
-              class="hover:text-[#22d3ee] transition-colors"
+              class="social-icon hover:text-[#22d3ee] transition-colors"
             >
               <i class="fab fa-linkedin text-3xl"></i>
             </a>
             <a
               href="https://github.com/AbhiTyagi17"
               target="_blank"
-              class="hover:text-[#22d3ee] transition-colors"
+              class="social-icon hover:text-[#22d3ee] transition-colors"
             >
               <i class="fab fa-github text-3xl"></i>
             </a>
             <a
               href="https://leetcode.com/u/abhi_tyagi_/"
               target="_blank"
-              class="hover:text-[#22d3ee] transition-colors"
+              class="social-icon hover:text-[#22d3ee] transition-colors"
             >
               <i class="fas fa-code text-3xl"></i>
             </a>
@@ -231,7 +283,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="py-24 bg-[#1e2937]">
+    <section id="about" class="py-24 bg-dynamic-slate">
       <div class="max-w-7xl mx-auto px-6">
         <div class="grid md:grid-cols-12 gap-16 items-center">
           <div class="md:col-span-5">
@@ -262,7 +314,7 @@
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="py-24 bg-[#0f172a]">
+    <section id="projects" class="py-24 bg-dynamic-navy">
       <div class="max-w-7xl mx-auto px-6">
         <div class="flex justify-between items-end mb-16">
           <div>
@@ -315,7 +367,7 @@
                   Live Demo
                 </button>
                 <button
-                  onclick="window.open('#', '_blank')"
+                  onclick="window.open('https://github.com/AbhiTyagi17/CodeCollab', '_blank')"
                   class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
                 >
                   Source Code
@@ -359,7 +411,7 @@
                   Live Demo
                 </button>
                 <button
-                  onclick="window.open('#', '_blank')"
+                  onclick="window.open('https://github.com/AbhiTyagi17/Smart-Resume-Analyzer', '_blank')"
                   class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
                 >
                   Source Code
@@ -372,7 +424,7 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="py-24 bg-[#1e2937]">
+    <section id="skills" class="py-24 bg-dynamic-slate">
       <div class="max-w-7xl mx-auto px-6">
         <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
           >03 — EXPERTISE</span
@@ -472,7 +524,7 @@
     </section>
 
     <!-- EDUCATION -->
-    <section id="education" class="py-24 bg-[#0f172a]">
+    <section id="education" class="py-24 bg-dynamic-navy">
       <div class="max-w-7xl mx-auto px-6">
         <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
           >04 — JOURNEY</span
@@ -483,7 +535,7 @@
           <div class="flex flex-col md:flex-row gap-8 md:items-center">
             <div class="md:w-52">
               <div class="text-[#67e8f9]">Jul 2023 — Present</div>
-              <div class="font-semibold">CGPA: 7.7/10</div>
+              <div class="font-semibold">CGPA: 7.8/10</div>
             </div>
             <div class="flex-1">
               <h3 class="text-2xl font-semibold">B.Tech in Computer Science</h3>
@@ -494,7 +546,7 @@
           <div class="flex flex-col md:flex-row gap-8 md:items-center">
             <div class="md:w-52">
               <div class="text-[#67e8f9]">Jul 2022 — Jun 2023</div>
-              <div class="font-semibold">79.33%</div>
+              <div class="font-semibold">79.3%</div>
             </div>
             <div class="flex-1">
               <h3 class="text-2xl font-semibold">
@@ -519,7 +571,7 @@
     </section>
 
     <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="py-24 bg-[#1e2937]">
+    <section id="achievements" class="py-24 bg-dynamic-slate">
       <div class="max-w-7xl mx-auto px-6">
         <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
           >05 — RECOGNITION</span
@@ -559,7 +611,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="py-24 bg-[#0f172a]">
+    <section id="contact" class="py-24 bg-dynamic-navy">
       <div class="max-w-4xl mx-auto px-6 text-center">
         <h2 class="text-5xl font-bold heading-font">
           Let's build something great together
@@ -594,16 +646,22 @@
 
         <div class="mt-12 flex justify-center gap-8 text-4xl">
           <a
-            href="https://www.linkedin.com"
+            href="https://www.linkedin.com/in/abhi-tyagi-522324214/"
             target="_blank"
-            class="hover:text-[#22d3ee] transition"
+            class="social-icon hover:text-[#22d3ee] transition"
             ><i class="fab fa-linkedin"></i
           ></a>
           <a
-            href="https://github.com"
+            href="https://github.com/AbhiTyagi17"
             target="_blank"
-            class="hover:text-[#22d3ee] transition"
+            class="social-icon hover:text-[#22d3ee] transition"
             ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="https://leetcode.com/u/abhi_tyagi_/"
+            target="_blank"
+            class="social-icon hover:text-[#22d3ee] transition"
+            ><i class="fas fa-code"></i
           ></a>
         </div>
 
