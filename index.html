@@ -37,7 +37,7 @@
           #0f172a 100%
         );
         background-size: 200% 200%;
-        animation: gradientDrift 10s ease-in-out infinite;
+        animation: gradientDrift 14s ease-in-out infinite;
       }
 
       .bg-dynamic-navy {
@@ -48,7 +48,7 @@
           #0f172a 100%
         );
         background-size: 200% 200%;
-        animation: gradientDrift 10s ease-in-out infinite;
+        animation: gradientDrift 18s ease-in-out infinite;
       }
 
       .bg-dynamic-slate {
@@ -59,7 +59,7 @@
           #1e2937 100%
         );
         background-size: 200% 200%;
-        animation: gradientDrift 10s ease-in-out infinite;
+        animation: gradientDrift 18s ease-in-out infinite;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -360,12 +360,13 @@
                 synchronization, room isolation, and conflict resolution.
               </p>
               <div class="flex gap-4 mt-8">
-                <button
-                  onclick="window.open('#', '_blank')"
-                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition"
+                <a
+                  href="./in-progress.html"
+                  target="_blank"
+                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
                 >
                   Live Demo
-                </button>
+                </a>
                 <button
                   onclick="window.open('https://github.com/AbhiTyagi17/CodeCollab', '_blank')"
                   class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
@@ -404,22 +405,129 @@
                 against job descriptions, and provides improvement suggestions.
               </p>
               <div class="flex gap-4 mt-8">
-                <button
-                  onclick="window.open('#', '_blank')"
-                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition"
+                <a
+                  href="./in-progress.html"
+                  target="_blank"
+                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
                 >
                   Live Demo
-                </button>
+                </a>
                 <button
                   onclick="window.open('https://github.com/AbhiTyagi17/Smart-Resume-Analyzer', '_blank')"
                   class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
                 >
                   Source Code
                 </button>
-                
               </div>
             </div>
           </div>
+
+          <!-- Project 3 -->
+          <div
+            class="project-card bg-[#1e2937] rounded-3xl overflow-hidden border border-[#334155]"
+          >
+            <div
+              class="h-64 bg-gradient-to-br from-[#67e8f9]/10 to-transparent flex items-center justify-center"
+            >
+              <i class="fas fa-link text-8xl text-[#67e8f9]/30"></i>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-semibold">URL Shortener</h3>
+              <div class="flex gap-2 mt-3 flex-wrap">
+                <span
+                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
+                  >Node.js</span
+                >
+                <span
+                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
+                  >Express.js</span
+                >
+                <span
+                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
+                  >JavaScript</span
+                >
+              </div>
+              <p class="mt-6 text-[#94a3b8]">
+                Developed a full-stack URL shortener that converts long URLs
+                into unique, shareable links using collision-resistant
+                6-character codes generated via NanoID. Implemented RESTful
+                shortening and redirection routes, client-side validation,
+                async communication via the Fetch API, clipboard copy, and
+                efficient in-memory lookups using JavaScript's Map.
+              </p>
+              <div class="flex gap-4 mt-8">
+                <a
+                  href="./in-progress.html"
+                  target="_blank"
+                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
+                >
+                  Live Demo
+                </a>
+                <button
+                  onclick="window.open('https://github.com/AbhiTyagi17/URL_Shortener-', '_blank')"
+                  class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
+                >
+                  Source Code
+                </button>
+              </div>
+            </div>
+          </div>
+
+
+
+          <!-- Project 4 -->
+          <div
+            class="project-card bg-[#1e2937] rounded-3xl overflow-hidden border border-[#334155]"
+          >
+            <div
+              class="h-64 bg-gradient-to-br from-[#22d3ee]/10 to-transparent flex items-center justify-center"
+            >
+              <i class="fas fa-brain text-8xl text-[#22d3ee]/30"></i>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-semibold">
+                AI-Powered Question Generator
+              </h3>
+              <div class="flex gap-2 mt-3 flex-wrap">
+                <span
+                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
+                  >Flask</span
+                >
+                <span
+                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
+                  >JavaScript</span
+                >
+                <span
+                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
+                  >Gemini API</span
+                >
+              </div>
+              <p class="mt-6 text-[#94a3b8]">
+                Built a web application that generates MCQs and short-answer
+                questions from user-provided text using the Gemini API, with a
+                Flask backend and a responsive frontend for seamless
+                interaction. API keys are managed securely using environment
+                variables.
+              </p>
+              <div class="flex gap-4 mt-8">
+                <a
+                  href="./in-progress.html"
+                  target="_blank"
+                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
+                >
+                  Live Demo
+                </a>
+                <button
+                  onclick="window.open('https://github.com/AbhiTyagi17/smart-question-generator', '_blank')"
+                  class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
+                >
+                  Source Code
+                </button>
+              </div>
+            </div>
+          </div>
+
+
         </div>
       </div>
     </section>
@@ -536,7 +644,7 @@
           <div class="flex flex-col md:flex-row gap-8 md:items-center">
             <div class="md:w-52">
               <div class="text-[#67e8f9]">Jul 2023 — Present</div>
-              <div class="font-semibold">CGPA: 7.8/10</div>
+              <div class="font-semibold">CGPA: 7.7/10</div>
             </div>
             <div class="flex-1">
               <h3 class="text-2xl font-semibold">B.Tech in Computer Science</h3>
@@ -547,7 +655,7 @@
           <div class="flex flex-col md:flex-row gap-8 md:items-center">
             <div class="md:w-52">
               <div class="text-[#67e8f9]">Jul 2022 — Jun 2023</div>
-              <div class="font-semibold">79.3%</div>
+              <div class="font-semibold">79.33%</div>
             </div>
             <div class="flex-1">
               <h3 class="text-2xl font-semibold">
