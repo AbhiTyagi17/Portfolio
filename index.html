@@ -1,806 +1,473 @@
 <!doctype html>
-<html>
-  <head>
-    <title>Abhi Tyagi | Software Engineer</title>
-    <link href="./dist/output.css" rel="stylesheet" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhi Tyagi | Full-Stack Developer</title>
+<meta name="description" content="Abhi Tyagi: full-stack developer (MERN), QA intern at Paytm, class of 2027. Real-time web apps, REST APIs and 400+ DSA problems solved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121b26;--bg2:#172230;--line:#263446;--ink:#f1f4f8;--mute:#8f9db2;--co:#f26a4b;--co2:#ff8a6d;--h:"Space Grotesk","Segoe UI",system-ui,sans-serif;--b:"Inter","Segoe UI",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg) radial-gradient(#1c2a3a 1px,transparent 1px) 0 0/30px 30px;color:var(--ink);font:400 1rem/1.7 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--co);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--h);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:44px}
+h2 em{font:500 .6em var(--m);color:var(--co);font-style:normal;margin-right:10px}
+p{max-width:64ch}.mute{color:var(--mute)}
+.mono{font-family:var(--m)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(18,27,38,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:700 1.2rem var(--h)}.brand span{color:var(--co)}
+.links{display:flex;gap:32px;align-items:center;font-size:.92rem;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.menu{display:none;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;padding:13px 24px;font-weight:600;font-size:.92rem;border:2px solid var(--co);transition:background .2s,color .2s;cursor:pointer;font-family:var(--b)}
+.btn.fill{background:var(--co);color:#fff}.btn.fill:hover{background:var(--co2);border-color:var(--co2)}
+.btn.out{background:none;color:var(--ink)}.btn.out:hover{background:var(--co)}
+.links .btn{padding:8px 18px}
+/* hero */
+.hero{padding:70px 0 80px}
+.hg{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hello{font:700 clamp(2.2rem,4vw,3rem) var(--h)}
+.hello i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--co);margin-left:6px}
+.im{display:flex;align-items:center;gap:14px;font:500 clamp(1.5rem,3vw,2.2rem) var(--h);margin:14px 0 14px -24px;color:#dfe6ee}
+.im::before{content:"";width:60px;height:2px;background:var(--co)}
+h1{font-size:clamp(2.4rem,5.2vw,4rem);font-weight:700}
+.typed{margin:22px 0 10px;font-size:1rem;color:var(--mute);min-height:1.7em}
+.typed b{color:var(--co);font-weight:500}
+.cur{display:inline-block;width:9px;height:1.05em;background:var(--co);vertical-align:-.15em;margin-left:3px;animation:bl 1s steps(2,start) infinite}
+@keyframes bl{to{opacity:0}}
+.currently{font-size:.95rem;color:var(--mute);margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.ph{position:relative;display:grid;place-items:center}
+.ring{width:min(400px,84vw);aspect-ratio:1;border-radius:50%;border:12px solid var(--co);padding:10px;background:radial-gradient(circle at 50% 35%,#2b2a3a,#141d29 70%);box-shadow:0 0 110px -15px rgba(242,106,75,.5);overflow:hidden;position:relative}
+.ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 18%;transition:transform .4s ease;filter:contrast(1.05) brightness(.92)}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;box-shadow:inset 0 0 40px rgba(18,27,38,.55);pointer-events:none}
+.ring:hover img{transform:scale(1.04)}
+.br{position:absolute;font:300 clamp(5rem,9vw,8rem)/1 var(--m);color:transparent;-webkit-text-stroke:2px var(--co);opacity:.65;user-select:none;z-index:1}
+.br.l{left:-2%;top:6%}.br.r{right:-2%;bottom:4%}
+/* skills strip */
+.strip{background:rgba(23,34,48,.95);border-block:1px solid var(--line)}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:22px;font:500 1.05rem var(--h);color:#4f6178}
+.strip span{transition:color .2s}.strip span:hover{color:var(--co)}
+section.s{padding:90px 0}
+/* about */
+.ab{display:grid;grid-template-columns:.9fr 1.3fr;gap:64px;align-items:start}
+.sv{border-left:2px solid var(--co);display:grid;gap:34px;padding-left:28px}
+.sv div{position:relative}
+.sv div::before{content:"";position:absolute;left:-35px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--co)}
+.sv b{display:block;font:700 1.15rem var(--h)}
+.sv small{color:var(--mute);font-size:.92rem}
+.stats{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:36px}
+.stats b{display:block;font:700 2.5rem/1 var(--h)}
+.stats b i{font-style:normal;color:var(--co)}
+.stats span{font-size:.88rem;color:var(--mute)}
+/* windows */
+.win{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .25s}
+.win:hover{border-color:var(--co)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);font:.78rem var(--m);color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f56}.bar i+i{background:#ffbd2e}.bar i+i+i{background:#27c93f}
+.bar span{margin-left:8px}
+.body{padding:26px}
+.body h3{font-size:1.35rem}
+.meta{font:.84rem var(--m);color:var(--co);margin:6px 0 14px}
+.body ul{list-style:none;padding:0;display:grid;gap:10px;color:#b8c4d4;font-size:.96rem}
+.body li{padding-left:22px;position:relative}
+.body li::before{content:"›";position:absolute;left:0;color:var(--co);font:500 1.1rem var(--m)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:34px;display:grid;gap:30px}
+.tl .win{position:relative}
+.tl .win::before{content:"";position:absolute;left:-43px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--co);box-shadow:0 0 0 5px var(--bg)}
+/* projects */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pg .win:first-child,.pg .win:last-child:nth-child(odd){grid-column:1/-1}
+.pg .body{display:flex;flex-direction:column;height:calc(100% - 41px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips span{font:.76rem var(--m);color:var(--co2);border:1px solid rgba(242,106,75,.4);padding:3px 10px;border-radius:99px}
+.body p{color:#b8c4d4;font-size:.96rem}
+.lk{display:flex;gap:24px;margin-top:auto;padding-top:20px;font-weight:600;font-size:.92rem}
+.lk a{color:var(--co);border-bottom:1px solid transparent}.lk a:hover{border-color:var(--co)}
+.lk .soft{color:var(--mute);font-weight:500}
+.tag{font:500 .72rem var(--m);color:#ffbd2e;border:1px solid rgba(255,189,46,.4);border-radius:99px;padding:2px 10px;margin-left:10px;vertical-align:3px}
+/* skills / edu / creds */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.sk .win .body{padding:20px 24px;font-size:.95rem;color:#b8c4d4}
+.sk b{display:block;color:var(--ink);font:700 1rem var(--h);margin-bottom:6px}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.ed .win .body{padding:22px 24px}
+.ed h3{font-size:1.1rem}.ed p{font-size:.92rem;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two h3{margin-bottom:14px;font-size:1.2rem}
+.list{list-style:none;padding:0}
+.list li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
+.list b{display:block;font-weight:600}.list span{font-size:.88rem;color:var(--mute)}
+.list a{font-size:.88rem;font-weight:600;color:var(--co);white-space:nowrap}.list a[hidden]{display:none}
+/* contact */
+.mail{display:inline-block;font:700 clamp(1.4rem,4.4vw,3rem)/1.1 var(--h);margin:8px 0 28px;border-bottom:3px solid var(--co);padding-bottom:4px;word-break:break-all}
+.mail:hover{color:var(--co)}
+.so{display:flex;flex-wrap:wrap;gap:12px 30px;color:var(--mute)}.so a:hover{color:var(--co)}
+footer{border-top:1px solid var(--line);padding:26px 0;font:.82rem var(--m);color:var(--mute)}
+/* activity */
+.dual{display:grid;gap:26px}
+.sg{display:flex;flex-wrap:wrap;gap:18px 44px;margin-bottom:24px}
+.dc{display:contents}
+.sg b{display:block;font:700 1.8rem/1 var(--h)}
+.sg span span,.sg div>span{font-size:.82rem;color:var(--mute)}
+.hmw{overflow-x:auto;padding-bottom:8px}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:3px;width:max-content}
+.hm i,.lg i{display:block;width:12px;height:12px;border-radius:3px;background:#1d2b3b}
+.hm i[data-l="1"],.lg i[data-l="1"]{background:rgba(242,106,75,.3)}
+.hm i[data-l="2"],.lg i[data-l="2"]{background:rgba(242,106,75,.55)}
+.hm i[data-l="3"],.lg i[data-l="3"]{background:rgba(242,106,75,.8)}
+.hm i[data-l="4"],.lg i[data-l="4"]{background:#f26a4b}
+.lg{display:flex;align-items:center;gap:5px;font-size:.76rem;color:var(--mute);margin-top:10px}
+.note{font-size:.86rem;color:var(--mute);margin-top:10px}
+.note a{color:var(--co)}
+@media(max-width:860px){
+.menu{display:block}
+.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:18px;background:var(--bg2);padding:22px 24px;border-bottom:1px solid var(--line)}
+.links.open{display:flex}
+.hero{padding:44px 0 56px}
+.hg,.ab,.pg,.two{grid-template-columns:1fr;gap:40px}
+.hg{text-align:center}.hello,.cta{justify-content:center}.im{justify-content:center;margin-left:0}.im::before{width:36px}
+.typed{margin-inline:auto}.currently{text-align:center}.hg p{margin-inline:auto}
+.ph{order:-1}
+.strip .wrap{justify-content:center}
+section.s{padding:72px 0}
+.br{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.ring img{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home">abhi<span>.</span>dev</a>
+    <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <div class="links" id="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="#activity">Activity</a>
+      <a class="btn out" href="./Resume_Abhi_Tyagi_.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
+</nav>
 
-      .tail-container {
-        font-family: "Inter", system-ui, sans-serif;
-      }
-
-      .heading-font {
-        font-family: "Space Grotesk", sans-serif;
-      }
-
-      @keyframes gradientDrift {
-        0%,
-        100% {
-          background-position: 0% 0%;
-        }
-        50% {
-          background-position: 100% 100%;
-        }
-      }
-
-      .hero-bg {
-        background: linear-gradient(
-          135deg,
-          #0f172a 0%,
-          #1e2937 40%,
-          #164e63 60%,
-          #0f172a 100%
-        );
-        background-size: 200% 200%;
-        animation: gradientDrift 14s ease-in-out infinite;
-      }
-
-      .bg-dynamic-navy {
-        background: linear-gradient(
-          135deg,
-          #0f172a 0%,
-          #142238 45%,
-          #0f172a 100%
-        );
-        background-size: 200% 200%;
-        animation: gradientDrift 18s ease-in-out infinite;
-      }
-
-      .bg-dynamic-slate {
-        background: linear-gradient(
-          135deg,
-          #1e2937 0%,
-          #263650 45%,
-          #1e2937 100%
-        );
-        background-size: 200% 200%;
-        animation: gradientDrift 18s ease-in-out infinite;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .hero-bg,
-        .bg-dynamic-navy,
-        .bg-dynamic-slate {
-          animation: none;
-        }
-      }
-
-      .nav-link {
-        position: relative;
-        transition: all 0.3s ease;
-      }
-
-      .nav-link:after {
-        content: "";
-        position: absolute;
-        width: 0;
-        height: 2px;
-        bottom: -4px;
-        left: 0;
-        background-color: #22d3ee;
-        transition: width 0.3s ease;
-      }
-
-      .nav-link:hover:after {
-        width: 100%;
-      }
-
-      .project-card {
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-
-      .project-card:hover {
-        transform: translateY(-12px);
-        box-shadow: 0 25px 50px -12px rgb(34 211 238 / 0.15);
-      }
-
-      .skill-pill {
-        transition: all 0.3s ease;
-      }
-
-      .skill-pill:hover {
-        transform: scale(1.08);
-        background-color: #22d3ee;
-        color: #0f172a;
-        box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
-      }
-
-      .social-icon {
-        transition: all 0.3s ease;
-      }
-
-      .social-icon:hover {
-        transform: translateY(-4px) scale(1.15);
-        color: #cfd5d6;
-      }
-    </style>
-  </head>
-  <body class="tail-container bg-[#0f172a] text-[#e2e8f0]">
-    <!-- NAVBAR -->
-    <nav
-      class="bg-[#1e2937]/95 backdrop-blur-md fixed w-full z-50 border-b border-[#334155]"
-    >
-      <div
-        class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center"
-      >
-        <div class="flex items-center gap-3">
-          <div
-            class="w-9 h-9 bg-gradient-to-br from-[#22d3ee] to-[#67e8f9] rounded-2xl flex items-center justify-center text-[#0f172a] font-bold text-xl"
-          >
-            AT
-          </div>
-          <span class="text-2xl font-semibold tracking-tight heading-font"
-            >Abhi Tyagi</span
-          >
-        </div>
-
-        <div class="hidden md:flex items-center gap-10 text-sm font-medium">
-          <a href="#home" class="nav-link text-[#e2e8f0] hover:text-[#22d3ee]"
-            >Home</a
-          >
-          <a href="#about" class="nav-link text-[#e2e8f0] hover:text-[#22d3ee]"
-            >About</a
-          >
-          <a
-            href="#projects"
-            class="nav-link text-[#e2e8f0] hover:text-[#22d3ee]"
-            >Projects</a
-          >
-          <a href="#skills" class="nav-link text-[#e2e8f0] hover:text-[#22d3ee]"
-            >Skills</a
-          >
-          <a
-            href="#education"
-            class="nav-link text-[#e2e8f0] hover:text-[#22d3ee]"
-            >Education</a
-          >
-          <a
-            href="#achievements"
-            class="nav-link text-[#e2e8f0] hover:text-[#22d3ee]"
-            >Achievements</a
-          >
-        </div>
-
-        <a
-          href="#contact"
-          class="px-6 py-3 bg-[#22d3ee] hover:bg-[#67e8f9] text-[#0f172a] font-semibold rounded-2xl transition-all duration-300 flex items-center gap-2 text-sm"
-        >
-          <i class="fas fa-paper-plane"></i>
-          Get In Touch
-        </a>
-
-        <button id="mobile-menu-btn" class="md:hidden text-2xl text-[#e2e8f0]">
-          <i class="fas fa-bars"></i>
-        </button>
+<main>
+<header class="hero" id="home">
+  <div class="wrap hg">
+    <div>
+      <p class="hello">Hello<i></i></p>
+      <p class="im">I’m Abhi Tyagi</p>
+      <h1>Full-Stack Developer</h1>
+      <p class="typed mono" aria-label="Building real-time MERN apps, REST APIs, tested software">&gt; <b id="t">building real-time MERN apps</b><span class="cur"></span></p>
+      <p class="currently">Currently: Building Placement Tracker · Open to SDE / Full-stack roles &amp; internships (2027)</p>
+      <div class="cta">
+        <a class="btn fill" href="#contact">Hire me</a>
+        <a class="btn out" href="./Resume_Abhi_Tyagi_.pdf" target="_blank" rel="noopener">My resume</a>
       </div>
-
-      <!-- Mobile Menu -->
-      <div
-        id="mobile-menu"
-        class="hidden md:hidden bg-[#1e2937] border-t border-[#334155] py-6 px-6"
-      >
-        <div class="flex flex-col gap-6 text-lg">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#education" class="nav-link">Education</a>
-          <a href="#achievements" class="nav-link">Achievements</a>
-          <a href="#contact" class="nav-link">Contact</a>
-        </div>
+    </div>
+    <div class="ph">
+      <span class="br l" aria-hidden="true">&lt;</span>
+      <div class="ring">
+        <img src="./profile.jpg" alt="Portrait of Abhi Tyagi" width="900" height="900" loading="lazy">
       </div>
-    </nav>
+      <span class="br r" aria-hidden="true">&gt;</span>
+    </div>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
-      <div
-        class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center"
-      >
-        <div class="space-y-8">
-          <div
-            class="inline-flex items-center gap-3 bg-[#1e2937] px-5 py-2 rounded-3xl text-sm border border-[#334155]"
-          >
-            <span
-              class="w-3 h-3 bg-[#22d3ee] rounded-full animate-pulse"
-            ></span>
-            Open to opportunities
-          </div>
+<div class="strip"><div class="wrap">
+  <span>Java</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>MySQL</span><span>Socket.io</span><span>Git</span><span>Postman</span>
+</div></div>
 
-          <h1
-            class="text-6xl md:text-7xl font-bold leading-none tracking-tighter heading-font"
-          >
-            Hi, I'm <span class="text-[#22d3ee]">Abhi Tyagi</span>
-          </h1>
+<section class="s" id="about">
+  <div class="wrap ab">
+    <div class="sv">
+      <div><b>Full-stack web development</b><small>MongoDB, Express, React and Node.js, from database to UI</small></div>
+      <div><b>Real-time applications</b><small>WebSockets with Socket.io, room isolation, sync that survives disconnects</small></div>
+      <div><b>API design and testing</b><small>REST APIs, Postman validation, test cases and defect reports</small></div>
+    </div>
+    <div>
+      <h2><em>//</em>About me</h2>
+      <p class="mute">B.Tech Computer Science student at IMS Engineering College (graduating 2027). I build full-stack and real-time MERN applications, and I bring production testing discipline from my QA internship at Paytm — where I validated REST APIs and wrote clear defect reports. I plan for failure cases before they reach users.</p>
+      <div class="stats">
+        <div><b>400<i>+</i></b><span>DSA problems solved</span></div>
+        <div><b>5</b><span>Projects built</span></div>
+        <div><b><i>#</i>4</b><span>VibeForge hackathon</span></div>
+        <div><b>7.87</b><span>B.Tech CGPA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-          <p class="text-2xl text-[#67e8f9]">
-            Software Engineering Student &amp; Full-Stack Developer
-          </p>
-
-          <p class="text-lg text-[#94a3b8] max-w-lg">
-            Passionate about building scalable full-stack and real-time web
-            applications using the MERN stack.
-          </p>
-
-          <div class="flex items-center gap-4">
-            <a
-              href="#projects"
-              class="px-8 py-4 bg-[#22d3ee] hover:bg-[#67e8f9] text-[#0f172a] font-semibold rounded-3xl transition-all flex items-center gap-3"
-            >
-              View Projects
-              <i class="fas fa-arrow-right"></i>
-            </a>
-
-            <a
-              href="#contact"
-              class="px-8 py-4 border border-[#334155] hover:bg-[#1e2937] rounded-3xl transition-all"
-            >
-              Let's Connect
-            </a>
-          </div>
-
-          <div class="flex gap-8 pt-6">
-            <a
-              href="https://www.linkedin.com/in/abhi-tyagi-522324214/"
-              target="_blank"
-              class="social-icon hover:text-[#22d3ee] transition-colors"
-            >
-              <i class="fab fa-linkedin text-3xl"></i>
-            </a>
-            <a
-              href="https://github.com/AbhiTyagi17"
-              target="_blank"
-              class="social-icon hover:text-[#22d3ee] transition-colors"
-            >
-              <i class="fab fa-github text-3xl"></i>
-            </a>
-            <a
-              href="https://leetcode.com/u/abhi_tyagi_/"
-              target="_blank"
-              class="social-icon hover:text-[#22d3ee] transition-colors"
-            >
-              <i class="fas fa-code text-3xl"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="relative flex justify-center">
-          <div
-            class="w-80 h-80 md:w-96 md:h-96 rounded-[3.5rem] overflow-hidden border-8 border-[#334155] shadow-2xl shadow-cyan-500/10"
-          >
-            <img
-              src="./img.jpg"
-              alt="Abhi Tyagi"
-              class="w-full h-full object-cover"
-            />
-          </div>
+<section class="s" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <h2><em>//</em>Experience</h2>
+    <div class="tl">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>paytm / qa-intern.md</span></div>
+        <div class="body">
+          <h3>Quality Assurance (Testing) Intern</h3>
+          <p class="meta">Paytm · Aug 2026 – Nov 2026</p>
+          <ul>
+            <li>Took part in requirement analysis, test case design, execution, debugging support and retesting across the SDLC and STLC.</li>
+            <li>Validated REST APIs using Postman: HTTP methods, request and response payloads, status codes and error handling.</li>
+            <li>Reported defects with clear reproduction steps and worked with developers to get them resolved.</li>
+          </ul>
         </div>
       </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="py-24 bg-dynamic-slate">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-12 gap-16 items-center">
-          <div class="md:col-span-5">
-            <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
-              >01 — About Me</span
-            >
-            <h2 class="text-5xl font-bold heading-font mt-4 leading-tight">
-              Crafting digital experiences with code
-            </h2>
-          </div>
-
-          <div
-            class="md:col-span-7 text-lg leading-relaxed space-y-8 text-[#94a3b8]"
-          >
-            <p>
-              Software Engineering student at IMS Engineering College with
-              hands-on experience building full-stack and real-time web
-              applications using the MERN stack.
-            </p>
-            <p>
-              Strong foundation in Data Structures &amp; Algorithms, backend
-              development, and scalable system design. Passionate about solving
-              complex problems and delivering high-quality software.
-            </p>
-          </div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>cetpa / mern-trainee.md</span></div>
+        <div class="body">
+          <h3>MERN Stack Trainee</h3>
+          <p class="meta">CETPA Infotech · Jun 2026 – Aug 2026</p>
+          <ul>
+            <li>Completed 3-month hands-on MERN training covering MongoDB, Express.js, React.js and Node.js.</li>
+            <li>Built full-stack web applications with REST APIs, database integration and React components.</li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="py-24 bg-dynamic-navy">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="flex justify-between items-end mb-16">
-          <div>
-            <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
-              >02 — WORK</span
-            >
-            <h2 class="text-5xl font-bold heading-font mt-3">
-              Featured Projects
-            </h2>
+<section class="s" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <h2><em>//</em>Projects</h2>
+    <div class="pg">
+      <article class="win">
+        <div class="bar"><i></i><i></i><i></i><span>~/CodeCollab</span></div>
+        <div class="body">
+          <h3>Real-Time Collaborative Code Editor</h3>
+          <div class="chips"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>Socket.io</span><span>Monaco Editor</span><span>JWT</span><span>Judge0</span></div>
+          <p>Multiple users edit the same file simultaneously, chat in the room, run code via Judge0 and save versions. WebSocket synchronisation + room isolation handle concurrent edits, disconnects and conflict scenarios with low-latency updates.</p>
+          <div class="lk">
+            <a href="https://github.com/AbhiTyagi17/CodeCollab" target="_blank" rel="noopener">Source code</a>
+            <a class="soft" href="./in-progress.html">Live demo, coming soon</a>
           </div>
         </div>
-
-        <div class="grid md:grid-cols-2 gap-8">
-          <!-- Project 1 -->
-          <div
-            class="project-card bg-[#1e2937] rounded-3xl overflow-hidden border border-[#334155]"
-          >
-            <div
-              class="h-64 bg-gradient-to-br from-[#22d3ee]/10 to-transparent flex items-center justify-center"
-            >
-              <i class="fas fa-code text-8xl text-[#22d3ee]/30"></i>
-            </div>
-            <div class="p-8">
-              <h3 class="text-2xl font-semibold">
-                Real-Time Collaborative Code Editor
-              </h3>
-              <div class="flex gap-2 mt-3">
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >MERN</span
-                >
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >Socket.io</span
-                >
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >Monaco</span
-                >
-              </div>
-              <p class="mt-6 text-[#94a3b8]">
-                Developed a real-time collaborative code editor with WebSocket
-                synchronization, room isolation, and conflict resolution.
-              </p>
-              <div class="flex gap-4 mt-8">
-                <a
-                  href="./in-progress.html"
-                  target="_blank"
-                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
-                >
-                  Live Demo
-                </a>
-                <button
-                  onclick="window.open('https://github.com/AbhiTyagi17/CodeCollab', '_blank')"
-                  class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
-                >
-                  Source Code
-                </button>
-              </div>
-            </div>
+      </article>
+      <article class="win">
+        <div class="bar"><i></i><i></i><i></i><span>~/Smart-Resume-Analyzer</span></div>
+        <div class="body">
+          <h3>Smart Resume Analyzer</h3>
+          <div class="chips"><span>MERN</span><span>pdf-parse</span><span>Gemini API</span></div>
+          <p>ATS checker that parses a resume PDF and scores it against a job description. Skill-gap analysis + improvement suggestions. Falls back to reliable keyword-based scoring when the Gemini API is unavailable.</p>
+          <div class="lk">
+            <a href="https://github.com/AbhiTyagi17/Smart-Resume-Analyzer" target="_blank" rel="noopener">Source code</a>
+            <a class="soft" href="./in-progress.html">Live demo, coming soon</a>
           </div>
-
-          <!-- Project 2 -->
-          <div
-            class="project-card bg-[#1e2937] rounded-3xl overflow-hidden border border-[#334155]"
-          >
-            <div
-              class="h-64 bg-gradient-to-br from-[#67e8f9]/10 to-transparent flex items-center justify-center"
-            >
-              <i class="fas fa-file-alt text-8xl text-[#67e8f9]/30"></i>
-            </div>
-            <div class="p-8">
-              <h3 class="text-2xl font-semibold">
-                Smart Resume Analyzer (ATS System)
-              </h3>
-              <div class="flex gap-2 mt-3">
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >MERN</span
-                >
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >PDF Parsing</span
-                >
-              </div>
-              <p class="mt-6 text-[#94a3b8]">
-                Built an intelligent ATS system that parses resumes, scores them
-                against job descriptions, and provides improvement suggestions.
-              </p>
-              <div class="flex gap-4 mt-8">
-                <a
-                  href="./in-progress.html"
-                  target="_blank"
-                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
-                >
-                  Live Demo
-                </a>
-                <button
-                  onclick="window.open('https://github.com/AbhiTyagi17/Smart-Resume-Analyzer', '_blank')"
-                  class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
-                >
-                  Source Code
-                </button>
-              </div>
-            </div>
+        </div>
+      </article>
+      <article class="win">
+        <div class="bar"><i></i><i></i><i></i><span>~/placement-tracker</span></div>
+        <div class="body">
+          <h3>Placement Tracker<span class="tag">in progress</span></h3>
+          <div class="chips"><span>MERN</span></div>
+          <p>Personal placement CRM that tracks job applications, multi-stage interview rounds, recruiter contacts and tailored resume versions, with real-time progress analytics.</p>
+          <div class="lk">
+            <a href="https://github.com/AbhiTyagi17/placement-tracker" target="_blank" rel="noopener">Source code</a>
           </div>
-
-          <!-- Project 3 -->
-          <div
-            class="project-card bg-[#1e2937] rounded-3xl overflow-hidden border border-[#334155]"
-          >
-            <div
-              class="h-64 bg-gradient-to-br from-[#67e8f9]/10 to-transparent flex items-center justify-center"
-            >
-              <i class="fas fa-link text-8xl text-[#67e8f9]/30"></i>
-            </div>
-            <div class="p-8">
-              <h3 class="text-2xl font-semibold">URL Shortener</h3>
-              <div class="flex gap-2 mt-3 flex-wrap">
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >Node.js</span
-                >
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >Express.js</span
-                >
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >JavaScript</span
-                >
-              </div>
-              <p class="mt-6 text-[#94a3b8]">
-                Developed a full-stack URL shortener that converts long URLs
-                into unique, shareable links using collision-resistant
-                6-character codes generated via NanoID. Implemented RESTful
-                shortening and redirection routes, client-side validation,
-                async communication via the Fetch API, clipboard copy, and
-                efficient in-memory lookups using JavaScript's Map.
-              </p>
-              <div class="flex gap-4 mt-8">
-                <a
-                  href="./in-progress.html"
-                  target="_blank"
-                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
-                >
-                  Live Demo
-                </a>
-                <button
-                  onclick="window.open('https://github.com/AbhiTyagi17/URL_Shortener-', '_blank')"
-                  class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
-                >
-                  Source Code
-                </button>
-              </div>
-            </div>
+        </div>
+      </article>
+      <article class="win">
+        <div class="bar"><i></i><i></i><i></i><span>~/smart-question-generator</span></div>
+        <div class="body">
+          <h3>Smart Question Generator</h3>
+          <div class="chips"><span>Flask</span><span>JavaScript</span><span>Gemini API</span></div>
+          <p>Generates multiple-choice and short-answer questions from any pasted text using the Gemini API behind a Flask backend. API keys stay in environment variables.</p>
+          <div class="lk">
+            <a href="https://github.com/AbhiTyagi17/smart-question-generator" target="_blank" rel="noopener">Source code</a>
+            <a class="soft" href="./in-progress.html">Live demo, coming soon</a>
           </div>
-
-
-
-          <!-- Project 4 -->
-          <div
-            class="project-card bg-[#1e2937] rounded-3xl overflow-hidden border border-[#334155]"
-          >
-            <div
-              class="h-64 bg-gradient-to-br from-[#22d3ee]/10 to-transparent flex items-center justify-center"
-            >
-              <i class="fas fa-brain text-8xl text-[#22d3ee]/30"></i>
-            </div>
-            <div class="p-8">
-              <h3 class="text-2xl font-semibold">
-                AI-Powered Question Generator
-              </h3>
-              <div class="flex gap-2 mt-3 flex-wrap">
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >Flask</span
-                >
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >JavaScript</span
-                >
-                <span
-                  class="text-xs px-4 py-1.5 bg-[#334155] text-[#67e8f9] rounded-full"
-                  >Gemini API</span
-                >
-              </div>
-              <p class="mt-6 text-[#94a3b8]">
-                Built a web application that generates MCQs and short-answer
-                questions from user-provided text using the Gemini API, with a
-                Flask backend and a responsive frontend for seamless
-                interaction. API keys are managed securely using environment
-                variables.
-              </p>
-              <div class="flex gap-4 mt-8">
-                <a
-                  href="./in-progress.html"
-                  target="_blank"
-                  class="flex-1 py-4 border border-[#334155] hover:bg-[#334155] rounded-2xl transition text-center"
-                >
-                  Live Demo
-                </a>
-                <button
-                  onclick="window.open('https://github.com/AbhiTyagi17/smart-question-generator', '_blank')"
-                  class="flex-1 py-4 bg-[#22d3ee] text-[#0f172a] hover:bg-[#67e8f9] rounded-2xl transition"
-                >
-                  Source Code
-                </button>
-              </div>
-            </div>
+        </div>
+      </article>
+      <article class="win">
+        <div class="bar"><i></i><i></i><i></i><span>~/URL_Shortener</span></div>
+        <div class="body">
+          <h3>URL Shortener</h3>
+          <div class="chips"><span>Node.js</span><span>Express</span><span>JavaScript</span><span>NanoID</span></div>
+          <p>Turns a long URL into a short link with a 6-character NanoID code. Express serves the shorten and redirect routes, links stored in an in-memory Map. Client validates input and copies the result to the clipboard.</p>
+          <div class="lk">
+            <a href="https://github.com/AbhiTyagi17/URL_Shortener" target="_blank" rel="noopener">Source code</a>
+            <a class="soft" href="./in-progress.html">Live demo, coming soon</a>
           </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
+<section class="s" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <h2><em>//</em>Technical skills</h2>
+    <div class="sk">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>languages</span></div><div class="body"><b>Languages</b>Java, JavaScript (ES6+), SQL</div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>frontend</span></div><div class="body"><b>Frontend</b>React.js, HTML5, CSS3</div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>backend</span></div><div class="body"><b>Backend</b>Node.js, Express.js, REST APIs, Socket.io</div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>databases</span></div><div class="body"><b>Databases</b>MongoDB, MySQL</div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>testing</span></div><div class="body"><b>Testing</b>Manual testing, STLC, API testing, test case design, bug reporting</div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>tools</span></div><div class="body"><b>Tools</b>Git, GitHub, Postman, Jira</div></div>
+      <div class="win" style="grid-column:1/-1"><div class="bar"><i></i><i></i><i></i><span>core-cs</span></div><div class="body"><b>Core CS</b>Data structures and algorithms, object-oriented programming, operating systems, DBMS, computer networks</div></div>
+    </div>
+  </div>
+</section>
 
+<section class="s" id="education" style="padding-top:0">
+  <div class="wrap">
+    <h2><em>//</em>Education</h2>
+    <div class="ed">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>jul-2023 → present</span></div><div class="body"><h3>B.Tech, Computer Science</h3><p>IMS Engineering College, Ghaziabad</p><p class="meta">CGPA 7.87 / 10</p></div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>jul-2022 → jun-2023</span></div><div class="body"><h3>Senior Secondary (Class XII)</h3><p>Kendriya Vidyalaya OFM, Ghaziabad</p><p class="meta">79.33%</p></div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>jul-2020 → jun-2021</span></div><div class="body"><h3>High School (Class X)</h3><p>Kendriya Vidyalaya CHN, Baghpat</p><p class="meta">89.2%</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="credentials" style="padding-top:0">
+  <div class="wrap">
+    <h2><em>//</em>Achievements and certificates</h2>
+    <div class="two">
+      <div>
+        <h3>Achievements</h3>
+        <ul class="list">
+          <li><div><b>Rank 4, VibeForge hackathon</b><span>Organised by ADGIPS, Delhi</span></div></li>
+          <li><div><b>Participant, National Hackathon 4.0</b><span>Organised by The COER University, Roorkee</span></div></li>
+          <li><div><b>400+ DSA problems solved</b><span>LeetCode, GeeksforGeeks and HackerRank</span></div><a href="https://leetcode.com/u/abhi_tyagi_/" target="_blank" rel="noopener">LeetCode</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certificates</h3>
+        <ul class="list" id="certs"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <h2><em>//</em>Let’s build something</h2>
+    <p class="mute">I’m looking for software engineering roles and internships for 2027. Email is the quickest way to reach me.</p>
+    <a class="mail" href="mailto:cloudy.abhii@gmail.com">cloudy.abhii@gmail.com</a>
+    <div class="so">
+      <a href="tel:+917500933199">+91 75009 33199</a>
+      <a href="https://www.linkedin.com/in/abhi-tyagi-522324214/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/AbhiTyagi17" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://leetcode.com/u/abhi_tyagi_/" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="activity" style="padding-top:0">
+  <div class="wrap">
+    <h2><em>//</em>Coding activity</h2>
+    <div class="dual">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>github / AbhiTyagi17</span></div>
+        <div class="body">
+          <div class="sg"><span class="dc" id="gh-s"></span><span class="dc" id="gh-r"></span></div>
+          <div class="hmw"><div class="hm" id="gh-h" role="img" aria-label="GitHub contributions per day over the last year"></div></div>
+          <div class="lg">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</div>
+          <p class="note" id="gh-n">Loading live data…</p>
+          <div class="lk"><a href="https://github.com/AbhiTyagi17" target="_blank" rel="noopener">View GitHub profile</a></div>
         </div>
       </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="py-24 bg-dynamic-slate">
-      <div class="max-w-7xl mx-auto px-6">
-        <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
-          >03 — EXPERTISE</span
-        >
-        <h2 class="text-5xl font-bold heading-font mt-4">Technical Arsenal</h2>
-
-        <div class="mt-16 grid grid-cols-2 md:grid-cols-3 gap-10">
-          <div>
-            <h4 class="uppercase text-sm tracking-widest mb-6 text-[#67e8f9]">
-              Languages
-            </h4>
-            <div class="flex flex-wrap gap-3">
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                Java
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                JavaScript
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                SQL
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h4 class="uppercase text-sm tracking-widest mb-6 text-[#67e8f9]">
-              Frontend
-            </h4>
-            <div class="flex flex-wrap gap-3">
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                HTML5
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                CSS3
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                React.js
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h4 class="uppercase text-sm tracking-widest mb-6 text-[#67e8f9]">
-              Backend &amp; Tools
-            </h4>
-            <div class="flex flex-wrap gap-3">
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                Node.js
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                Express.js
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                MongoDB
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                MySQL
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                Socket.io
-              </div>
-              <div
-                class="skill-pill bg-[#334155] text-white px-6 py-3 rounded-3xl text-sm font-medium"
-              >
-                Git
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-center mt-16 text-[#94a3b8]">
-          Data Structures &amp; Algorithms • OOP • REST APIs
-        </p>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="py-24 bg-dynamic-navy">
-      <div class="max-w-7xl mx-auto px-6">
-        <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
-          >04 — JOURNEY</span
-        >
-        <h2 class="text-5xl font-bold heading-font mt-4">Education</h2>
-
-        <div class="mt-16 space-y-12">
-          <div class="flex flex-col md:flex-row gap-8 md:items-center">
-            <div class="md:w-52">
-              <div class="text-[#67e8f9]">Jul 2023 — Present</div>
-              <div class="font-semibold">CGPA: 7.8/10</div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-2xl font-semibold">B.Tech in Computer Science</h3>
-              <p class="text-[#94a3b8]">IMS Engineering College, Ghaziabad</p>
-            </div>
-          </div>
-
-          <div class="flex flex-col md:flex-row gap-8 md:items-center">
-            <div class="md:w-52">
-              <div class="text-[#67e8f9]">Jul 2022 — Jun 2023</div>
-              <div class="font-semibold">79.33%</div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-2xl font-semibold">
-                Senior Secondary (Class XII)
-              </h3>
-              <p class="text-[#94a3b8]">Kendriya Vidyalaya OFM, Ghaziabad</p>
-            </div>
-          </div>
-
-          <div class="flex flex-col md:flex-row gap-8 md:items-center">
-            <div class="md:w-52">
-              <div class="text-[#67e8f9]">Jul 2020 — Jun 2021</div>
-              <div class="font-semibold">89.2%</div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-2xl font-semibold">High School (Class X)</h3>
-              <p class="text-[#94a3b8]">Kendriya Vidyalaya CHN, Baghpat</p>
-            </div>
-          </div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>leetcode / abhi_tyagi_</span></div>
+        <div class="body">
+          <div class="sg"><span class="dc" id="lc-z"></span><span class="dc" id="lc-s"></span></div>
+          <div class="hmw"><div class="hm" id="lc-h" role="img" aria-label="LeetCode submissions per day over the last year"></div></div>
+          <div class="lg">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</div>
+          <p class="note" id="lc-n">Loading live data…</p>
+          <div class="lk"><a href="https://leetcode.com/u/abhi_tyagi_/" target="_blank" rel="noopener">View LeetCode profile</a></div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 Abhi Tyagi</div></footer>
 
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="py-24 bg-dynamic-slate">
-      <div class="max-w-7xl mx-auto px-6">
-        <span class="uppercase text-xs tracking-[3px] text-[#67e8f9]"
-          >05 — RECOGNITION</span
-        >
-        <h2 class="text-5xl font-bold heading-font mt-4">
-          Achievements &amp; Certifications
-        </h2>
-
-        <div class="grid md:grid-cols-2 gap-8 mt-16">
-          <div class="bg-[#0f172a] p-8 rounded-3xl border border-[#334155]">
-            <div class="text-4xl mb-6">🏆</div>
-            <p class="font-medium text-lg">Rank 4 in VibeForge Hackathon</p>
-            <p class="text-[#67e8f9] text-sm">ADGIPS Delhi</p>
-          </div>
-
-          <div class="bg-[#0f172a] p-8 rounded-3xl border border-[#334155]">
-            <div class="text-4xl mb-6">250+</div>
-            <p class="font-medium text-lg">DSA Problems Solved</p>
-            <p class="text-[#67e8f9] text-sm">LeetCode, HackerRank, GFG</p>
-          </div>
-
-          <div class="bg-[#0f172a] p-8 rounded-3xl border border-[#334155]">
-            <div class="text-4xl mb-6">📜</div>
-            <p class="font-medium text-lg">
-              Problem Solving &amp; SQL Certificates
-            </p>
-            <p class="text-[#67e8f9] text-sm">HackerRank</p>
-          </div>
-
-          <div class="bg-[#0f172a] p-8 rounded-3xl border border-[#334155]">
-            <div class="text-4xl mb-6">☁️</div>
-            <p class="font-medium text-lg">AWS Technical Essentials</p>
-            <p class="text-[#67e8f9] text-sm">AWS Skills Builder</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="py-24 bg-dynamic-navy">
-      <div class="max-w-4xl mx-auto px-6 text-center">
-        <h2 class="text-5xl font-bold heading-font">
-          Let's build something great together
-        </h2>
-        <p class="mt-6 text-xl text-[#94a3b8]">
-          Have an exciting project or opportunity? Feel free to reach out.
-        </p>
-
-        <div class="mt-16 flex flex-col md:flex-row justify-center gap-8">
-          <a
-            href="mailto:cloudy.abhii@gmail.com"
-            class="group flex-1 bg-[#1e2937] hover:bg-[#334155] p-8 rounded-3xl transition-all border border-[#334155]"
-          >
-            <i
-              class="fas fa-envelope text-4xl mb-6 text-[#22d3ee] group-hover:scale-110 transition"
-            ></i>
-            <p class="font-semibold">Email</p>
-            <p class="text-sm mt-1">cloudy.abhii@gmail.com</p>
-          </a>
-
-          <a
-            href="tel:+917500933199"
-            class="group flex-1 bg-[#1e2937] hover:bg-[#334155] p-8 rounded-3xl transition-all border border-[#334155]"
-          >
-            <i
-              class="fas fa-phone text-4xl mb-6 text-[#22d3ee] group-hover:scale-110 transition"
-            ></i>
-            <p class="font-semibold">Phone</p>
-            <p class="text-sm mt-1">+91 75009 33199</p>
-          </a>
-        </div>
-
-        <div class="mt-12 flex justify-center gap-8 text-4xl">
-          <a
-            href="https://www.linkedin.com/in/abhi-tyagi-522324214/"
-            target="_blank"
-            class="social-icon hover:text-[#22d3ee] transition"
-            ><i class="fab fa-linkedin"></i
-          ></a>
-          <a
-            href="https://github.com/AbhiTyagi17"
-            target="_blank"
-            class="social-icon hover:text-[#22d3ee] transition"
-            ><i class="fab fa-github"></i
-          ></a>
-          <a
-            href="https://leetcode.com/u/abhi_tyagi_/"
-            target="_blank"
-            class="social-icon hover:text-[#22d3ee] transition"
-            ><i class="fas fa-code"></i
-          ></a>
-        </div>
-
-        <p class="mt-20 text-xs text-[#94a3b8]/70">
-          © 2026 Abhi Tyagi • Built with passion
-        </p>
-      </div>
-    </section>
-
-    <script>
-      const mobileBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-
-      mobileBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-        const icon = mobileBtn.querySelector("i");
-        icon.classList.toggle("fa-bars");
-        icon.classList.toggle("fa-times");
-      });
-
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          if (this.getAttribute("href") !== "#") {
-            e.preventDefault();
-            document.querySelector(this.getAttribute("href")).scrollIntoView({
-              behavior: "smooth",
-            });
-          }
-        });
-      });
-    </script>
-  </body>
+<script>
+/* Certificates: put files in ./certificates/ with these names; the link appears once the file exists. */
+const CERTS=[
+  {n:"Problem Solving",i:"HackerRank",f:"./certificates/hackerrank-problem-solving.pdf"},
+  {n:"SQL",i:"HackerRank",f:"./certificates/hackerrank-sql.pdf"},
+  {n:"AWS Technical Essentials",i:"AWS Skills",f:"./certificates/aws-technical-essentials.pdf"},
+  {n:"Full Stack Web Development Hybrid Training Program (Gold)",i:"FutureSkills Prime, NASSCOM · Sep 2026",f:"./certificates/futureskills-prime-full-stack.pdf"}
+];
+const ul=document.getElementById("certs");
+CERTS.forEach(c=>{
+  const li=document.createElement("li");
+  li.innerHTML="<div><b></b><span></span></div>";
+  li.querySelector("b").textContent=c.n;li.querySelector("span").textContent=c.i;
+  const a=document.createElement("a");a.href=c.f;a.target="_blank";a.rel="noopener";a.textContent="View";a.hidden=true;
+  li.appendChild(a);ul.appendChild(li);
+  fetch(c.f,{method:"HEAD"}).then(r=>{if(r.ok)a.hidden=false}).catch(()=>{});
+});
+/* mobile menu */
+const mb=document.getElementById("menu"),lk=document.getElementById("links");
+mb.addEventListener("click",()=>{const o=lk.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+lk.addEventListener("click",e=>{if(e.target.tagName==="A"){lk.classList.remove("open");mb.setAttribute("aria-expanded",false)}});
+/* daily activity charts (live data from public APIs) */
+const LV=(n,t)=>n===0?0:n<=t[0]?1:n<=t[1]?2:n<=t[2]?3:4;
+function heat(id,days,th){
+  const el=document.getElementById(id);el.textContent="";
+  const pad=new Date(days[0].date+"T00:00:00Z").getUTCDay();
+  for(let i=0;i<pad;i++)el.appendChild(document.createElement("i")).style.visibility="hidden";
+  days.forEach(d=>{const c=document.createElement("i");c.dataset.l=LV(d.count,th);c.title=d.count+" on "+d.date;el.appendChild(c)});
+  el.parentElement.scrollLeft=1e5;
+}
+function sum(days){let tot=0,act=0,best=0,run=0,lng=0;
+  days.forEach(d=>{tot+=d.count;if(d.count){act++;run++;lng=Math.max(lng,run)}else run=0;best=Math.max(best,d.count)});
+  return[[tot,"total, last 12 months"],[act,"active days"],[lng,"longest streak (days)"],[best,"best day"]]}
+const cells=(id,rows)=>{document.getElementById(id).innerHTML=rows.map(r=>"<div><b>"+r[0]+"</b><span>"+r[1]+"</span></div>").join("")};
+const done=id=>{document.getElementById(id).textContent=""};
+const fail=(id,url)=>{document.getElementById(id).innerHTML="Live data couldn’t load right now. <a href=\""+url+"\" target=\"_blank\" rel=\"noopener\">Open the profile</a> instead."};
+fetch("https://github-contributions-api.jogruber.de/v4/AbhiTyagi17?y=last").then(r=>r.json()).then(d=>{
+  heat("gh-h",d.contributions,[2,5,9]);cells("gh-s",sum(d.contributions));done("gh-n");
+}).catch(()=>fail("gh-n","https://github.com/AbhiTyagi17"));
+fetch("https://api.github.com/users/AbhiTyagi17").then(r=>r.json()).then(u=>{
+  if(u.public_repos!=null)cells("gh-r",[[u.public_repos,"public repositories"]]);
+}).catch(()=>{});
+const LCB=["https://alfa-leetcode-api.vercel.app","https://alfa-leetcode-api.onrender.com"];
+async function lc(p){for(const b of LCB){try{const r=await fetch(b+"/abhi_tyagi_"+p);if(r.ok)return await r.json()}catch(e){}}throw 0}
+lc("/calendar").then(d=>{
+  let cal=d.submissionCalendar;if(typeof cal==="string")cal=JSON.parse(cal);
+  const t0=new Date();t0.setUTCHours(0,0,0,0);const days=[];
+  for(let i=364;i>=0;i--){const t=new Date(t0-i*864e5);days.push({date:t.toISOString().slice(0,10),count:cal[Math.floor(t/1000)]||0})}
+  heat("lc-h",days,[1,3,6]);
+  const s=sum(days);s[0][1]="submissions, last 12 months";cells("lc-s",s);done("lc-n");
+}).catch(()=>fail("lc-n","https://leetcode.com/u/abhi_tyagi_/"));
+lc("/solved").then(s=>{
+  if(s.solvedProblem!=null)cells("lc-z",[[s.solvedProblem,"solved on LeetCode"],[s.easySolved+" / "+s.mediumSolved+" / "+s.hardSolved,"easy / medium / hard"]]);
+}).catch(()=>{});
+/* hero typing */
+const P=["building real-time MERN apps","designing and testing REST APIs","solving problems, 400+ and counting"];
+const t=document.getElementById("t");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  let p=0,c=0,d=false;
+  (function step(){
+    const w=P[p];
+    c+=d?-1:1;t.textContent=w.slice(0,c);
+    let s=d?25:55;
+    if(!d&&c===w.length){d=true;s=1800}
+    else if(d&&c===0){d=false;p=(p+1)%P.length;s=400}
+    setTimeout(step,s);
+  })();
+}
+</script>
+</body>
 </html>
